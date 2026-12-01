@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SunLab — sun, shadow and wind studies for your model</title>
+<meta name="description" content="SunLab: sun path, shadow studies, floor-by-floor sunlight maps, radiation and wind for IFC, OBJ and SketchUp models. Windows app and SketchUp extension, one license. From $6/month.">
+<link rel="canonical" href="https://panelwright.app/sunlab.html">
+<link rel="icon" href="assets/icon.png">
+<link rel="alternate" hreflang="en" href="https://panelwright.app/sunlab.html">
+<link rel="alternate" hreflang="mn" href="https://panelwright.app/mn/sunlab.html">
+<meta property="og:title" content="SunLab — sun, shadow and wind studies for your model"><meta property="og:description" content="SunLab: sun path, shadow studies, floor-by-floor sunlight maps, radiation and wind for IFC, OBJ and SketchUp models. Windows app and SketchUp extension, one license. From $6/month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>.sl{--sun:#F5B83D;--sun2:#ffd780}
+.btn.sun{background:var(--sun);color:#1a1405;border-color:var(--sun);font-weight:700}
+.btn.sun:hover{background:var(--sun2)}
+.sl .nav nav a.on{color:var(--sun)}
+.sl em{color:var(--sun)}
+.sl .brand .wm .lt{color:var(--sun)}
+.shero{text-align:center;padding:64px 0 36px;position:relative;overflow:hidden}
+.shero::before{content:"";position:absolute;left:50%;top:-120px;width:900px;height:620px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 30%,rgba(245,184,61,.2),transparent 62%);pointer-events:none}
+.shero .wrap{position:relative}
+.logo-wrap{display:flex;justify-content:center;margin-bottom:22px;filter:drop-shadow(0 12px 40px rgba(245,184,61,.35))}
+.sl-logo.big .rays{transform-origin:32px 32px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shero .kicker{margin-bottom:14px;color:var(--sun)}
+.shero h1{font-size:clamp(36px,5.2vw,60px);line-height:1.05;letter-spacing:-.03em;max-width:17ch;margin:0 auto 18px}
+.shero .lead{max-width:58ch;margin:0 auto 26px}
+.shero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chips span{border:1px solid var(--line2);border-radius:99px;padding:5px 14px;font-size:13px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+.sunscroll{height:440vh;position:relative}
+.sunscroll .sticky{position:sticky;top:60px;height:calc(100vh - 60px);display:flex;align-items:center}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;width:100%}
+.splan svg{width:100%;max-height:calc(100vh - 110px);margin:0 auto;display:block}
+.spanel h2{font-size:clamp(28px,3.4vw,42px);margin:8px 0 10px}
+.spanel .kicker{color:var(--sun)}
+.dsel{display:flex;gap:8px;margin:20px 0 6px}
+.dsel button{background:var(--card);border:1px solid var(--line2);color:var(--muted);border-radius:10px;padding:8px 16px;font:600 14px Inter,sans-serif;cursor:pointer;transition:.25s}
+.dsel button.on{background:var(--sun);border-color:var(--sun);color:#1a1405}
+.clock{display:flex;align-items:baseline;gap:14px;margin:14px 0 8px}
+.clock span{font:600 clamp(54px,7vw,88px)/1 "IBM Plex Mono",monospace;letter-spacing:-.04em;color:#fff}
+.clock small{color:var(--muted);font-size:13px}
+.dayline{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:20px}
+.dayline i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9a3d,var(--sun),#ff9a3d)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stats small{display:block;color:var(--muted);font-size:12px;line-height:1.3;min-height:32px}
+.stats b{font:600 22px "IBM Plex Mono",monospace;color:#fff}
+.stats em{display:block;font-style:normal;font-size:12px;margin-top:2px}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.fcard .fic{font-size:26px;width:46px;height:46px;border-radius:12px;background:rgba(245,184,61,.12);color:var(--sun);display:grid;place-items:center;margin-bottom:14px}
+.fcard p{color:var(--muted);margin:8px 0 0;font-size:15px}
+.skband{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.skwrap{display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:center;padding-top:50px;padding-bottom:50px}
+.skart{display:flex;align-items:center;justify-content:center;gap:14px;font-size:34px;color:var(--muted)}
+.skart svg{width:84px;height:84px}.skart b{font:700 26px Archivo,sans-serif;color:#fff;background:#232B36;border:1px solid var(--line2);border-radius:14px;padding:22px 20px}
+.plans3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:34px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;position:relative;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun),0 20px 60px -20px rgba(245,184,61,.35)}
+.bestflag{position:absolute;top:-12px;left:24px;background:var(--sun);color:#1a1405;font:700 12px Inter;padding:4px 12px;border-radius:99px}
+.plan .tag2{font:600 13px "IBM Plex Mono",monospace;color:var(--sun);text-transform:uppercase;letter-spacing:.08em}
+.plan .price{font:700 48px Archivo,sans-serif;margin:8px 0 4px}.plan .price small{font-size:16px;color:var(--muted);font-weight:500}
+.plan ul{list-style:none;padding:0;margin:14px 0 22px;flex:1}.plan li{padding:6px 0 6px 24px;position:relative;font-size:15px;color:#cfd6dd}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--sun);font-weight:700}
+.plan .btn{justify-content:center;text-align:center}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:34px}
+.step{display:flex;gap:16px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step>b{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(245,184,61,.14);color:var(--sun);display:grid;place-items:center;font:700 17px Archivo}
+.step p{color:var(--muted);font-size:15px;margin:6px 0 0}
+.dlrow{display:flex;align-items:center;gap:18px;justify-content:center;flex-wrap:wrap}
+.sl details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:2px 18px}
+.sl summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none}
+.sl summary::-webkit-details-marker{display:none}
+.sl details p{color:var(--muted);margin:0 0 14px}
+.foot{display:flex;justify-content:space-between;padding:34px 24px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:900px){.sgrid{grid-template-columns:1fr;gap:10px}.sunscroll .sticky{align-items:flex-start;padding-top:8px}.splan svg{max-height:44vh}.stats{grid-template-columns:repeat(3,1fr)}.stats small{min-height:0}.clock span{font-size:46px}.fgrid,.plans3,.how{grid-template-columns:1fr}.skwrap{grid-template-columns:1fr}.spanel h2{font-size:24px}.spanel .muted{display:none}.stats b{font-size:17px}.dsel{margin:8px 0 0}}
+@media(prefers-reduced-motion:reduce){.sl-logo.big .rays{animation:none}}
+.sl h1 em,.sl h2 em{color:var(--sun)!important}
+</style>
+</head>
+<body class="sl">
+<header class="nav"><div class="wrap">
+  <a class="brand" href=""><svg class="sl-logo " width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#1b2330"/><g class="rays" stroke="#F5B83D" stroke-width="3" stroke-linecap="round"><path d="M32 7v6M32 51v6M7 32h6M51 32h6M14.3 14.3l4.2 4.2M45.5 45.5l4.2 4.2M14.3 49.7l4.2-4.2M45.5 18.5l4.2-4.2"/></g><circle cx="32" cy="32" r="11" fill="#F5B83D"/><path d="M38 38 L58 58 L40 58 Z" fill="#000" opacity=".35"/></svg><span class="wm">Sun<span class="lt">Lab</span></span></a>
+  <nav><a href="index.html">Panelwright</a><a href="pricing.html">Pricing</a><a href="#sun" class="on">☀ SunLab</a><a href="mn/sunlab.html" hreflang="mn" lang="mn">МН</a></nav>
+  <a class="btn sun" href="#pricing">Try free for 3 days</a>
+</div></header>
+
+<section class="shero"><div class="wrap">
+  <div class="logo-wrap"><svg class="sl-logo big" width="150" height="150" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#1b2330"/><g class="rays" stroke="#F5B83D" stroke-width="3" stroke-linecap="round"><path d="M32 7v6M32 51v6M7 32h6M51 32h6M14.3 14.3l4.2 4.2M45.5 45.5l4.2 4.2M14.3 49.7l4.2-4.2M45.5 18.5l4.2-4.2"/></g><circle cx="32" cy="32" r="11" fill="#F5B83D"/><path d="M38 38 L58 58 L40 58 Z" fill="#000" opacity=".35"/></svg></div>
+  <div class="kicker">New · SunLab</div>
+  <h1>Watch the sun cross <em>your building.</em></h1>
+  <p class="lead">Sun path, shadows, floor-by-floor sunlight, radiation and wind — straight from your IFC, OBJ or SketchUp model. Scroll to see a day of sun, three seasons, in seconds.</p>
+  <div class="cta"><a class="btn sun lg" href="#pricing">Try free for 3 days</a><a class="btn lg" href="#sun">See it move ↓</a></div>
+  <div class="chips"><span>IFC · OBJ · SKP</span><span>Mongolian & English</span><span>Windows app + SketchUp</span></div>
+</div></section>
+
+<section id="sun" class="sunscroll" aria-label="Scroll. The sun moves, the shadows follow.">
+  <div class="sticky"><div class="wrap sgrid">
+    <div class="splan">
+      <svg id="plan" viewBox="-80 -80 160 160" role="img" aria-label="Sun and shadow plan">
+        <defs><clipPath id="clip"><circle r="64"/></clipPath>
+          <radialGradient id="gnd" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#27313c"/><stop offset="1" stop-color="#1a222b"/></radialGradient>
+          <radialGradient id="glow"><stop offset="0" stop-color="#F5B83D" stop-opacity=".9"/><stop offset="1" stop-color="#F5B83D" stop-opacity="0"/></radialGradient></defs>
+        <circle r="76" fill="none" stroke="#2f3a46" stroke-width=".4"/>
+        <circle r="64" fill="url(#gnd)" stroke="#34404d" stroke-width=".5"/>
+        <g id="grid" stroke="#2c3743" stroke-width=".25"></g>
+        <g clip-path="url(#clip)"><g id="shadows" fill="#06090d" opacity=".62"></g></g>
+        <g id="bld"></g>
+        <g id="court"><circle r="3.4" fill="none" stroke="#7fd0ff" stroke-width=".7" stroke-dasharray="1.2 1"/><circle id="cdot" r="1.6" fill="#7fd0ff"/></g>
+        <g id="ring"><circle r="70" fill="none" stroke="#3a4757" stroke-width=".5"/><g id="ticks"></g></g>
+        <g id="sun"><circle id="sunhalo" r="9" fill="url(#glow)"/><circle id="sundot" r="3.2" fill="#F5B83D" stroke="#fff4cf" stroke-width=".6"/></g>
+        <text x="0" y="-73.5" text-anchor="middle" font-size="3.6" fill="#8a96a3" font-family="IBM Plex Mono,monospace">N</text>
+      </svg>
+    </div>
+    <div class="spanel">
+      <div class="kicker">Sun study</div>
+      <h2>Scroll. The sun moves, the shadows follow.</h2>
+      <p class="muted">This is what SunLab computes for every hour of every day you choose — here for one small block in Ulaanbaatar.</p>
+      <div class="dsel" id="dsel"><button type="button" data-day="0">21 Dec</button><button type="button" data-day="1">21 Mar</button><button type="button" data-day="2">21 Jun</button></div>
+      <div class="clock"><span id="clk">12:00</span><small>Local solar time</small></div>
+      <div class="dayline"><i id="dayfill"></i></div>
+      <div class="stats">
+        <div><small>Sun height</small><b id="selev">0°</b></div>
+        <div><small>Shadow of the main block</small><b id="slen">0</b></div>
+        <div><small>Courtyard sunlight</small><b id="scourt">0</b><em id="cstate"></em></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section id="features"><div class="wrap">
+  <div class="sec-head"><div class="kicker">What it does</div><h2>Everything a sun study needs</h2></div>
+  <div class="fgrid"><div class="fcard"><div class="fic">☀</div><h3>Sun path & compass</h3><p>Accurate NOAA sun position for any place and date, drawn as a sun-path diagram on your site.</p></div><div class="fcard"><div class="fic">🧭</div><h3>Shadow maps</h3><p>Hour-by-hour shadows, cast on neighbours and on the ground, exported as PNG images.</p></div><div class="fcard"><div class="fic">▤</div><h3>Floor-by-floor sunlight</h3><p>Heatmaps of direct sun hours for every floor, for apartments, courtyards and facades.</p></div><div class="fcard"><div class="fic">⚡</div><h3>Radiation</h3><p>Massing radiation on roofs and facades for clear-sky days, summer and winter.</p></div><div class="fcard"><div class="fic">≋</div><h3>Wind</h3><p>Simple wind-flow estimate around the massing from your own wind data (CSV).</p></div><div class="fcard"><div class="fic">▣</div><h3>Reports</h3><p>One-click PDF report with images, tables and the settings you used, in Mongolian or English.</p></div></div>
+</div></section>
+
+<section class="skband"><div class="wrap skwrap">
+  <div><h2>Works inside SketchUp too</h2><p class="lead">The SketchUp extension opens SunLab in a window inside SketchUp and runs the same engine in the background, so the SunLab app must be installed. One license covers both.</p></div>
+  <div class="skart" aria-hidden="true"><svg class="sl-logo " width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#1b2330"/><g class="rays" stroke="#F5B83D" stroke-width="3" stroke-linecap="round"><path d="M32 7v6M32 51v6M7 32h6M51 32h6M14.3 14.3l4.2 4.2M45.5 45.5l4.2 4.2M14.3 49.7l4.2-4.2M45.5 18.5l4.2-4.2"/></g><circle cx="32" cy="32" r="11" fill="#F5B83D"/><path d="M38 38 L58 58 L40 58 Z" fill="#000" opacity=".35"/></svg><span>+</span><b>SKP</b></div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <div class="sec-head"><div class="kicker">Pricing</div><h2>One license. Two ways to work.</h2><p>The same key unlocks the Windows app and the SketchUp extension. One computer per key. Start with a free 3-day trial — no card needed.</p></div>
+  <div class="plans3"><div class="plan"><div class="tag2">Monthly</div><div class="price">$6<small> / month</small></div><p class="muted">Flexible, cancel any time.</p><ul><li>Windows app (IFC, OBJ, SKP)</li><li>SketchUp extension window</li><li>Mongolian & English interface</li><li>PDF reports and PNG exports</li><li>Offline use after activation</li></ul><a class="btn  lg" href="https://panelwright.lemonsqueezy.com/checkout/buy/b26dfecf-d4ee-42b8-8b16-3dc2cbaf05c6" data-goatcounter-click="buy-sunlab-monthly">Buy monthly</a></div><div class="plan hot"><div class="bestflag">Best value</div><div class="tag2">Yearly</div><div class="price">$49<small> / year</small></div><p class="muted">Best for steady use — about $4 a month.</p><ul><li>Windows app (IFC, OBJ, SKP)</li><li>SketchUp extension window</li><li>Mongolian & English interface</li><li>PDF reports and PNG exports</li><li>Offline use after activation</li></ul><a class="btn sun lg" href="https://panelwright.lemonsqueezy.com/checkout/buy/b77a12a0-7ed0-401a-80c5-ac7836569889" data-goatcounter-click="buy-sunlab-annual">Buy yearly</a></div><div class="plan"><div class="tag2">Once</div><div class="price">$99<small> once</small></div><p class="muted">Yours to keep. Includes 12 months of updates.</p><ul><li>Windows app (IFC, OBJ, SKP)</li><li>SketchUp extension window</li><li>Mongolian & English interface</li><li>PDF reports and PNG exports</li><li>Offline use after activation</li></ul><a class="btn  lg" href="https://panelwright.lemonsqueezy.com/checkout/buy/afb72b53-0f60-453b-9507-f1b6c8c94c63" data-goatcounter-click="buy-sunlab-once">Buy once</a></div></div>
+  <div class="how"><div class="step"><b>1</b><div><h3>Install</h3><p>Download SunLab and run the installer. The 3-day trial starts by itself.</p></div></div><div class="step"><b>2</b><div><h3>Buy</h3><p>Choose a plan. Lemon Squeezy emails you a license key.</p></div></div><div class="step"><b>3</b><div><h3>Activate</h3><p>In SunLab open Help → License, paste the key. Done — it also unlocks the SketchUp extension.</p></div></div></div>
+  <div class="dlrow"><a class="btn sun lg" href="https://github.com/panaromastudio-dev/sunlab/releases/latest" data-goatcounter-click="download-sunlab">⬇ Download SunLab for Windows</a><span class="muted small">Windows 10/11 · 64-bit</span></div>
+</div></section>
+
+<section id="faq"><div class="wrap narrow"><div class="sec-head"><h2>Questions</h2></div><details><summary>Does one license really cover both?</summary><p>Yes. Your key is tied to one computer and works for the Windows app and the SketchUp extension on it.</p></details><details><summary>What happens after the trial?</summary><p>You can still open SunLab, but computing needs a license. Your projects and settings stay.</p></details><details><summary>Can I use it offline?</summary><p>Yes. After a one-time online activation the license is checked on your computer, no internet needed. Subscriptions renew the key silently when online.</p></details><details><summary>Which files can I open?</summary><p>IFC, OBJ, STL, PLY, GLB and SketchUp (SKP) models, with an optional context model for neighbouring buildings.</p></details><details><summary>Is the wind study CFD?</summary><p>No. It is a simple, fast estimate for early design, not a CFD simulation.</p></details></div></section>
+
+<footer><div class="wrap foot"><span>© Panorama Studio · SunLab</span><a href="index.html">Panelwright</a></div></footer>
+<script>window.SLCFG={"hrs": "h", "of": "of", "m": "m", "dark": "in shade", "lit": "in sun"};</script>
+<script>(function(){
+var C=window.SLCFG,PHI=47.92*Math.PI/180,R=Math.PI/180,NS='http://www.w3.org/2000/svg';
+var DECL=[-23.44,0,23.44];
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+// buildings (metres, x east, y north): [poly, height, roofColor]
+var B=[{p:[[-34,-26],[-6,-26],[-6,2],[10,2],[10,26],[-34,26]],h:26,c:'#c9d2db'},
+       {p:[[24,-34],[44,-34],[44,-8],[24,-8]],h:44,c:'#aeb9c4'},
+       {p:[[20,10],[46,10],[46,28],[20,28]],h:10,c:'#d7dee5'},
+       {p:[[-12,-52],[14,-52],[14,-40],[-12,-40]],h:8,c:'#d7dee5'}];
+var Q=[2,-12]; // courtyard point (the notch of the L)
+function sun(day,h){var d=DECL[day]*R,H=(h-12)*15*R,s=Math.sin(PHI)*Math.sin(d)+Math.cos(PHI)*Math.cos(d)*Math.cos(H);
+ var el_=Math.asin(s),A=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(PHI)-Math.tan(d)*Math.cos(PHI));return{el:el_,az:A+Math.PI}}
+function range(day){var a=null,b=null;for(var t=0;t<=24;t+=1/30){if(sun(day,t).el>0.01){if(a===null)a=t;b=t}}return[a,b]}
+var RG=[0,1,2].map(range);
+function sv(s,h){var L=Math.min(h/Math.tan(Math.max(s.el,0.02)),90);return[-Math.sin(s.az)*L,-Math.cos(s.az)*L]}
+function inPoly(pt,P){var c=false;for(var i=0,j=P.length-1;i<P.length;j=i++){var xi=P[i][0],yi=P[i][1],xj=P[j][0],yj=P[j][1];
+ if(((yi>pt[1])!=(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi))c=!c}return c}
+function quads(P,v){var out=[];for(var i=0;i<P.length;i++){var a=P[i],b=P[(i+1)%P.length];out.push([a,b,[b[0]+v[0],b[1]+v[1]],[a[0]+v[0],a[1]+v[1]]])}return out}
+function lit(s){if(s.el<=0.01)return false;for(var k=0;k<B.length;k++){var v=sv(s,B[k].h);if(inPoly(Q,B[k].p))return false;var qs=quads(B[k].p,v);for(var i=0;i<qs.length;i++)if(inPoly(Q,qs[i]))return false}return true}
+// precompute cumulative lit hours per day (6-min steps)
+var CUM=[0,1,2].map(function(d){var arr=[],acc=0,a=RG[d][0],b=RG[d][1];for(var t=a;t<=b+1e-6;t+=0.1){if(lit(sun(d,t)))acc+=0.1;arr.push([t,acc])}return{arr:arr,total:acc}});
+function cumAt(d,t){var a=CUM[d].arr,r=0;for(var i=0;i<a.length;i++){if(a[i][0]<=t)r=a[i][1];else break}return r}
+// static drawing
+var plan=document.getElementById('plan'),gridg=document.getElementById('grid');
+for(var g=-60;g<=60;g+=20){el('line',{x1:g,y1:-64,x2:g,y2:64},gridg);el('line',{x1:-64,y1:g,x2:64,y2:g},gridg)}
+var bld=document.getElementById('bld'),roofs=[];
+B.forEach(function(b){var pts=b.p.map(function(q){return q[0]+','+(-q[1])}).join(' ');roofs.push(el('polygon',{points:pts,fill:b.c,stroke:'#59667a','stroke-width':.5,'stroke-linejoin':'round'},bld))});
+document.getElementById('court').setAttribute('transform','translate('+Q[0]+','+(-Q[1])+')');
+var sh=document.getElementById('shadows');
+function drawShadows(s){while(sh.firstChild)sh.removeChild(sh.firstChild);if(s.el<=0.005)return;
+ B.forEach(function(b){var v=sv(s,b.h);quads(b.p,v).forEach(function(q){el('polygon',{points:q.map(function(p){return p[0]+','+(-p[1])}).join(' ')},sh)});
+  el('polygon',{points:b.p.map(function(p){return p[0]+','+(-p[1])}).join(' ')},sh)})}
+var ticks=document.getElementById('ticks'),tickEls=[];
+function drawTicks(day){while(ticks.firstChild)ticks.removeChild(ticks.firstChild);tickEls=[];
+ for(var h=Math.ceil(RG[day][0]);h<=Math.floor(RG[day][1]);h++){var s=sun(day,h),x=Math.sin(s.az),y=-Math.cos(s.az);
+  var d=el('circle',{cx:70*x,cy:70*y,r:1.3,fill:'#3a4757'},ticks);
+  var t=el('text',{x:76.5*x,y:76.5*y+1.2,'text-anchor':'middle','font-size':3.1,fill:'#7c8896','font-family':'IBM Plex Mono,monospace'},ticks);t.textContent=h+C.hrs;
+  tickEls.push({h:h,d:d,t:t})}}
+var dsel=document.getElementById('dsel').children,curDay=-1;
+function setDay(d){if(d===curDay)return;curDay=d;for(var i=0;i<dsel.length;i++)dsel[i].classList.toggle('on',i===d);drawTicks(d)}
+var $=function(i){return document.getElementById(i)};
+var cur=0,target=0;
+function render(p){var day=Math.min(2,Math.floor(p*3)),u=Math.min(1,p*3-day);setDay(day);
+ var a=RG[day][0],b=RG[day][1],t=a+u*(b-a),s=sun(day,t);
+ var x=Math.sin(s.az),y=-Math.cos(s.az);
+ $('sundot').setAttribute('cx',70*x);$('sundot').setAttribute('cy',70*y);$('sunhalo').setAttribute('cx',70*x);$('sunhalo').setAttribute('cy',70*y);
+ drawShadows(s);
+ tickEls.forEach(function(k){var on=k.h<=t;k.d.setAttribute('fill',on?'#F5B83D':'#3a4757');k.t.setAttribute('fill',on?'#ffd780':'#7c8896')});
+ var hh=Math.floor(t),mm=Math.round((t-hh)*60);if(mm===60){hh++;mm=0}
+ $('clk').textContent=(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
+ $('dayfill').style.width=(u*100)+'%';
+ $('selev').textContent=Math.round(s.el/R)+'°';
+ var Lm=B[0].h/Math.tan(Math.max(s.el,0.02));$('slen').textContent=(Lm>150?'>150':Math.round(Lm))+' '+C.m;
+ var isLit=lit(s);$('cdot').setAttribute('fill',isLit?'#ffd780':'#4b6a80');
+ $('scourt').textContent=cumAt(day,t).toFixed(1)+' '+C.hrs+' '+C.of+' '+CUM[day].total.toFixed(1)+' '+C.hrs;
+ var st=$('cstate');st.textContent=isLit?'☀ '+C.lit:'● '+C.dark;st.style.color=isLit?'#F5B83D':'#7fa4be'}
+var sec=document.getElementById('sun'),reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function calc(){var r=sec.getBoundingClientRect(),vh=window.innerHeight,tot=r.height-vh+60;var p=Math.max(0,Math.min(1,-r.top/Math.max(1,tot)));return Math.min(0.9999,p)}
+function frame(){target=calc();cur+=(target-cur)*(reduce?1:0.14);if(Math.abs(target-cur)<0.0004)cur=target;render(cur);requestAnimationFrame(frame)}
+// click a date -> jump scroll to that day
+Array.prototype.forEach.call(dsel,function(b,i){b.addEventListener('click',function(){var r=sec.getBoundingClientRect(),tot=r.height-window.innerHeight+60;window.scrollTo({top:window.scrollY+r.top+tot*(i/3+0.01),behavior:reduce?'auto':'smooth'})})});
+render(0.17);requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
