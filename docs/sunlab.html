@@ -12,7 +12,9 @@
 <meta property="og:title" content="SunLab — sun, shadow and wind studies for your model"><meta property="og:description" content="SunLab: sun path, shadow studies, floor-by-floor sunlight maps, radiation and wind for IFC, OBJ and SketchUp models. Windows app and SketchUp extension, one license. From $6/month.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<meta property="og:image" content="https://panelwright.app/assets/sunlab-og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SunLab", "applicationCategory": "DesignApplication", "operatingSystem": "Windows 10, Windows 11", "description": "SunLab: sun path, shadow studies, floor-by-floor sunlight maps, radiation and wind for IFC, OBJ and SketchUp models. Windows app and SketchUp extension, one license. From $6/month.", "inLanguage": ["en", "mn"], "url": "https://panelwright.app/sunlab.html", "downloadUrl": "https://github.com/panaromastudio-dev/sunlab/releases/latest", "publisher": {"@type": "Organization", "name": "Panorama Studio", "url": "https://panelwright.app/"}, "offers": [{"@type": "Offer", "name": "Monthly", "price": "6", "priceCurrency": "USD", "url": "https://panelwright.lemonsqueezy.com/checkout/buy/b26dfecf-d4ee-42b8-8b16-3dc2cbaf05c6", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Yearly", "price": "49", "priceCurrency": "USD", "url": "https://panelwright.lemonsqueezy.com/checkout/buy/b77a12a0-7ed0-401a-80c5-ac7836569889", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Once", "price": "99", "priceCurrency": "USD", "url": "https://panelwright.lemonsqueezy.com/checkout/buy/afb72b53-0f60-453b-9507-f1b6c8c94c63", "availability": "https://schema.org/InStock"}], "featureList": ["Sun path & compass", "Shadow maps", "Floor-by-floor sunlight", "Radiation", "Wind", "Reports"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does one license really cover both?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your key is tied to one computer and works for the Windows app and the SketchUp extension on it."}}, {"@type": "Question", "name": "What happens after the trial?", "acceptedAnswer": {"@type": "Answer", "text": "You can still open SunLab, but computing needs a license. Your projects and settings stay."}}, {"@type": "Question", "name": "Can I use it offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After a one-time online activation the license is checked on your computer, no internet needed. Subscriptions renew the key silently when online."}}, {"@type": "Question", "name": "Which files can I open?", "acceptedAnswer": {"@type": "Answer", "text": "IFC, OBJ, STL, PLY, GLB and SketchUp (SKP) models, with an optional context model for neighbouring buildings."}}, {"@type": "Question", "name": "Is the wind study CFD?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a simple, fast estimate for early design, not a CFD simulation."}}]}]</script>
 <style>.sl{--sun:#F5B83D;--sun2:#ffd780}
 .btn.sun{background:var(--sun);color:#1a1405;border-color:var(--sun);font-weight:700}
 .btn.sun:hover{background:var(--sun2)}
@@ -79,27 +81,56 @@
 .foot{display:flex;justify-content:space-between;padding:34px 24px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
 @media(max-width:900px){.sgrid{grid-template-columns:1fr;gap:10px}.sunscroll .sticky{align-items:flex-start;padding-top:8px}.splan svg{max-height:44vh}.stats{grid-template-columns:repeat(3,1fr)}.stats small{min-height:0}.clock span{font-size:46px}.fgrid,.plans3,.how{grid-template-columns:1fr}.skwrap{grid-template-columns:1fr}.spanel h2{font-size:24px}.spanel .muted{display:none}.stats b{font-size:17px}.dsel{margin:8px 0 0}}
 @media(prefers-reduced-motion:reduce){.sl-logo.big .rays{animation:none}}
-.sl h1 em,.sl h2 em{color:var(--sun)!important}
+.sl h1 em,.sl h2 em{color:var(--sun)!important;-webkit-text-fill-color:var(--sun)!important;background:none!important;-webkit-background-clip:border-box!important}
+
+html{background:#05070b}body.sl{background:transparent}
+#space{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+.sl section{background:transparent}.sl .nav{background:rgba(5,7,11,.72)}
+.sl .skband{background:rgba(10,14,20,.72);backdrop-filter:blur(6px)}
+.shero{padding:96px 0 70px}.shero::before{display:none}
+.ghost{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;opacity:.9}
+.ghost span{font:800 clamp(90px,17vw,250px)/.88 Archivo,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(245,184,61,.16);white-space:nowrap;will-change:transform}
+.ghost span:nth-child(2){-webkit-text-stroke-color:rgba(255,255,255,.07)}
+.shero .wrap{position:relative;z-index:1}
+.tldr{max-width:70ch;margin:26px auto 0;color:#aab4be;font-size:15px}
+.sunscroll{height:560vh}
+.studycard{position:relative;border:1px solid rgba(245,184,61,.45);border-radius:26px;padding:26px 28px;background:linear-gradient(160deg,rgba(14,19,27,.88),rgba(8,11,16,.92));backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(245,184,61,.12),0 30px 90px -20px rgba(245,184,61,.28),inset 0 0 80px rgba(245,184,61,.04)}
+.livepill{position:absolute;top:-13px;left:28px;background:#F5B83D;color:#1a1405;font:700 12px Inter;border-radius:99px;padding:4px 14px 4px 12px;display:flex;align-items:center;gap:7px;letter-spacing:.04em;text-transform:uppercase}
+.livepill i{width:8px;height:8px;border-radius:50%;background:#c4271b;box-shadow:0 0 0 0 rgba(196,39,27,.7);animation:pl 1.6s infinite}@keyframes pl{70%{box-shadow:0 0 0 8px rgba(196,39,27,0)}100%{box-shadow:0 0 0 0 rgba(196,39,27,0)}}
+.sgrid{padding:0!important;max-width:none!important}
+.splan svg{filter:drop-shadow(0 0 40px rgba(245,184,61,.15))}
+.dseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:-14px 0 18px}.dseg i{height:3px;border-radius:3px;background:var(--line2)}.dseg i.on{background:var(--sun)}
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.why>div{background:rgba(24,31,39,.72);border:1px solid var(--line);border-radius:16px;padding:22px 24px;backdrop-filter:blur(6px)}.why b{display:block;font:700 18px Archivo;margin-bottom:6px;color:#fff}.why p{margin:0;color:var(--muted);font-size:15px}
+.fcard{background:rgba(24,31,39,.74);backdrop-filter:blur(6px)}
+.findp p{color:#c3ccd5;font-size:16px}.findp h3{margin:22px 0 6px;font-size:19px}.findp ul{color:#c3ccd5;padding-left:20px}.findp li{margin:4px 0}
+@media(max-width:900px){.why{grid-template-columns:1fr}.studycard{padding:16px 14px}.sunscroll{height:520vh}.sunscroll .sticky{top:100px}.livepill{left:16px}}
+#space{opacity:.66}
+.findp{background:rgba(8,11,16,.8);padding:28px 32px;border-radius:18px;border:1px solid var(--line);backdrop-filter:blur(8px)}
+.sec-head h2,.sec-head p{text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.tldr{background:rgba(8,11,16,.55);border-radius:12px;padding:10px 16px}
 </style>
 </head>
 <body class="sl">
+<canvas id="space" aria-hidden="true"></canvas>
 <header class="nav"><div class="wrap">
   <a class="brand" href=""><svg class="sl-logo " width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#1b2330"/><g class="rays" stroke="#F5B83D" stroke-width="3" stroke-linecap="round"><path d="M32 7v6M32 51v6M7 32h6M51 32h6M14.3 14.3l4.2 4.2M45.5 45.5l4.2 4.2M14.3 49.7l4.2-4.2M45.5 18.5l4.2-4.2"/></g><circle cx="32" cy="32" r="11" fill="#F5B83D"/><path d="M38 38 L58 58 L40 58 Z" fill="#000" opacity=".35"/></svg><span class="wm">Sun<span class="lt">Lab</span></span></a>
   <nav><a href="index.html">Panelwright</a><a href="pricing.html">Pricing</a><a href="#sun" class="on">☀ SunLab</a><a href="mn/sunlab.html" hreflang="mn" lang="mn">МН</a></nav>
   <a class="btn sun" href="#pricing">Try free for 3 days</a>
 </div></header>
 
-<section class="shero"><div class="wrap">
+<section class="shero"><div class="ghost" aria-hidden="true"><span data-par="-.18">SUN</span><span data-par="-.32">SHADOW</span><span data-par="-.08">TIME</span></div><div class="wrap">
   <div class="logo-wrap"><svg class="sl-logo big" width="150" height="150" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#1b2330"/><g class="rays" stroke="#F5B83D" stroke-width="3" stroke-linecap="round"><path d="M32 7v6M32 51v6M7 32h6M51 32h6M14.3 14.3l4.2 4.2M45.5 45.5l4.2 4.2M14.3 49.7l4.2-4.2M45.5 18.5l4.2-4.2"/></g><circle cx="32" cy="32" r="11" fill="#F5B83D"/><path d="M38 38 L58 58 L40 58 Z" fill="#000" opacity=".35"/></svg></div>
   <div class="kicker">New · SunLab</div>
   <h1>Watch the sun cross <em>your building.</em></h1>
   <p class="lead">Sun path, shadows, floor-by-floor sunlight, radiation and wind — straight from your IFC, OBJ or SketchUp model. Scroll to see a day of sun, three seasons, in seconds.</p>
   <div class="cta"><a class="btn sun lg" href="#pricing">Try free for 3 days</a><a class="btn lg" href="#sun">See it move ↓</a></div>
   <div class="chips"><span>IFC · OBJ · SKP</span><span>Mongolian & English</span><span>Windows app + SketchUp</span></div>
+  <p class="tldr">SunLab is a Windows program (with a SketchUp extension) that calculates sun position, shadows, sunlight hours and radiation for a building model. Open an IFC, OBJ or SketchUp file, pick the place and dates, and get clear images and a PDF report. It works offline on your own computer, so project files never leave it.</p>
 </div></section>
 
 <section id="sun" class="sunscroll" aria-label="Scroll. The sun moves, the shadows follow.">
-  <div class="sticky"><div class="wrap sgrid">
+  <div class="sticky"><div class="wrap"><div class="studycard"><div class="livepill"><i></i>Live sun study</div><div class="sgrid">
     <div class="splan">
       <svg id="plan" viewBox="-80 -80 160 160" role="img" aria-label="Sun and shadow plan">
         <defs><clipPath id="clip"><circle r="64"/></clipPath>
@@ -122,19 +153,29 @@
       <p class="muted">This is what SunLab computes for every hour of every day you choose — here for one small block in Ulaanbaatar.</p>
       <div class="dsel" id="dsel"><button type="button" data-day="0">21 Dec</button><button type="button" data-day="1">21 Mar</button><button type="button" data-day="2">21 Jun</button></div>
       <div class="clock"><span id="clk">12:00</span><small>Local solar time</small></div>
-      <div class="dayline"><i id="dayfill"></i></div>
+      <div class="dayline"><i id="dayfill"></i></div><div class="dseg"><i></i><i></i><i></i></div>
       <div class="stats">
         <div><small>Sun height</small><b id="selev">0°</b></div>
         <div><small>Shadow of the main block</small><b id="slen">0</b></div>
         <div><small>Courtyard sunlight</small><b id="scourt">0</b><em id="cstate"></em></div>
       </div>
     </div>
-  </div></div>
+  </div></div></div>
 </section>
 
 <section id="features"><div class="wrap">
   <div class="sec-head"><div class="kicker">What it does</div><h2>Everything a sun study needs</h2></div>
   <div class="fgrid"><div class="fcard"><div class="fic">☀</div><h3>Sun path & compass</h3><p>Accurate NOAA sun position for any place and date, drawn as a sun-path diagram on your site.</p></div><div class="fcard"><div class="fic">🧭</div><h3>Shadow maps</h3><p>Hour-by-hour shadows, cast on neighbours and on the ground, exported as PNG images.</p></div><div class="fcard"><div class="fic">▤</div><h3>Floor-by-floor sunlight</h3><p>Heatmaps of direct sun hours for every floor, for apartments, courtyards and facades.</p></div><div class="fcard"><div class="fic">⚡</div><h3>Radiation</h3><p>Massing radiation on roofs and facades for clear-sky days, summer and winter.</p></div><div class="fcard"><div class="fic">≋</div><h3>Wind</h3><p>Simple wind-flow estimate around the massing from your own wind data (CSV).</p></div><div class="fcard"><div class="fic">▣</div><h3>Reports</h3><p>One-click PDF report with images, tables and the settings you used, in Mongolian or English.</p></div></div>
+</div></section>
+
+<section id="who"><div class="wrap">
+  <div class="sec-head"><div class="kicker">Who it is for</div><h2>Made for people who design and judge buildings</h2></div>
+  <div class="fgrid"><div class="fcard"><div class="fic">▦</div><h3>Architects</h3><p>Check sunlight in apartments, courtyards and facades early, before drawings are final.</p></div><div class="fcard"><div class="fic">◫</div><h3>Interior designers</h3><p>See where the sun lands inside a room across the year and choose finishes and curtains with facts.</p></div><div class="fcard"><div class="fic">⌂</div><h3>Developers & planners</h3><p>Show how a new block shades its neighbours, in clear images for approvals and meetings.</p></div><div class="fcard"><div class="fic">✎</div><h3>Students & teachers</h3><p>A hands-on way to learn sun path, shadow geometry and passive solar design.</p></div><div class="fcard"><div class="fic">☀</div><h3>Solar & energy consultants</h3><p>Quick massing radiation maps to compare roofs and facades before detailed simulation.</p></div><div class="fcard"><div class="fic">❀</div><h3>Landscape designers</h3><p>Find sunny and shady zones for gardens, playgrounds and outdoor seating.</p></div></div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <div class="sec-head"><div class="kicker">Why SunLab</div><h2>Fast, private and made for real projects</h2></div>
+  <div class="why"><div><b>Answers in minutes, not days</b><p>Drawing sun studies by hand or in several programs is slow. SunLab turns a model into finished images and a report in one run.</p></div><div><b>Your files stay yours</b><p>Everything is computed on your computer. No uploading of confidential models to a cloud service.</p></div><div><b>Works with the models you already have</b><p>IFC from Archicad or Revit, OBJ, STL, PLY, GLB and SketchUp files, with an optional neighbour model for shading.</p></div><div><b>Built for Mongolia and anywhere else</b><p>Defaults for Ulaanbaatar, any location by latitude and longitude, and a Mongolian or English interface and report.</p></div><div><b>Clear results, not raw numbers</b><p>Sun-path diagrams, hourly shadow maps, floor-by-floor sunlight maps and radiation maps, ready for presentations.</p></div><div><b>Simple, fair licensing</b><p>One license for the Windows app and the SketchUp extension. Monthly, yearly or pay once.</p></div></div>
 </div></section>
 
 <section class="skband"><div class="wrap skwrap">
@@ -146,7 +187,13 @@
   <div class="sec-head"><div class="kicker">Pricing</div><h2>One license. Two ways to work.</h2><p>The same key unlocks the Windows app and the SketchUp extension. One computer per key. Start with a free 3-day trial — no card needed.</p></div>
   <div class="plans3"><div class="plan"><div class="tag2">Monthly</div><div class="price">$6<small> / month</small></div><p class="muted">Flexible, cancel any time.</p><ul><li>Windows app (IFC, OBJ, SKP)</li><li>SketchUp extension window</li><li>Mongolian & English interface</li><li>PDF reports and PNG exports</li><li>Offline use after activation</li></ul><a class="btn  lg" href="https://panelwright.lemonsqueezy.com/checkout/buy/b26dfecf-d4ee-42b8-8b16-3dc2cbaf05c6" data-goatcounter-click="buy-sunlab-monthly">Buy monthly</a></div><div class="plan hot"><div class="bestflag">Best value</div><div class="tag2">Yearly</div><div class="price">$49<small> / year</small></div><p class="muted">Best for steady use — about $4 a month.</p><ul><li>Windows app (IFC, OBJ, SKP)</li><li>SketchUp extension window</li><li>Mongolian & English interface</li><li>PDF reports and PNG exports</li><li>Offline use after activation</li></ul><a class="btn sun lg" href="https://panelwright.lemonsqueezy.com/checkout/buy/b77a12a0-7ed0-401a-80c5-ac7836569889" data-goatcounter-click="buy-sunlab-annual">Buy yearly</a></div><div class="plan"><div class="tag2">Once</div><div class="price">$99<small> once</small></div><p class="muted">Yours to keep. Includes 12 months of updates.</p><ul><li>Windows app (IFC, OBJ, SKP)</li><li>SketchUp extension window</li><li>Mongolian & English interface</li><li>PDF reports and PNG exports</li><li>Offline use after activation</li></ul><a class="btn  lg" href="https://panelwright.lemonsqueezy.com/checkout/buy/afb72b53-0f60-453b-9507-f1b6c8c94c63" data-goatcounter-click="buy-sunlab-once">Buy once</a></div></div>
   <div class="how"><div class="step"><b>1</b><div><h3>Install</h3><p>Download SunLab and run the installer. The 3-day trial starts by itself.</p></div></div><div class="step"><b>2</b><div><h3>Buy</h3><p>Choose a plan. Lemon Squeezy emails you a license key.</p></div></div><div class="step"><b>3</b><div><h3>Activate</h3><p>In SunLab open Help → License, paste the key. Done — it also unlocks the SketchUp extension.</p></div></div></div>
-  <div class="dlrow"><a class="btn sun lg" href="https://github.com/panaromastudio-dev/sunlab/releases/latest" data-goatcounter-click="download-sunlab">⬇ Download SunLab for Windows</a><span class="muted small">Windows 10/11 · 64-bit</span></div>
+  <div class="dlrow"><a class="btn sun lg" href="https://github.com/panaromastudio-dev/sunlab/releases/latest" data-goatcounter-click="download-sunlab">⬇ Download SunLab for Windows</a><a class="btn lg" href="downloads/SunLab.rbz" data-goatcounter-click="download-sunlab-rbz">⬇ SketchUp extension (.rbz)</a></div>
+  <p class="muted small" style="text-align:center;margin-top:12px">Windows 10/11 · 64-bit · Install via Extensions → Extension Manager → Install Extension</p>
+</div></section>
+
+<section id="find"><div class="wrap narrow">
+  <div class="sec-head"><div class="kicker">Questions people ask</div><h2>Sun and shadow studies, explained</h2></div>
+  <div class="findp"><p><b>What is a sun study?</b> A sun study (also called a shadow study or solar access study) shows where direct sunlight and shadow fall on and around a building at different hours and seasons. Architects use it to check daylight in homes, to see how a new building affects its neighbours, and to place windows, courtyards and solar panels.</p><h3>What can I calculate with SunLab?</h3><ul><li>Sun position and sun-path diagram for any latitude, longitude and date range.</li><li>Hour-by-hour shadow maps, for example 21 December, 21 March and 21 June.</li><li>Direct sunlight hours for each floor of a building and for a courtyard.</li><li>Solar radiation on roofs and facades on clear days, or with a real weather file (EPW).</li><li>A simple wind-flow estimate around the building from your own wind data.</li></ul><h3>Which software works with it?</h3><p>SunLab opens IFC files exported from Archicad, Revit and other BIM programs, plus OBJ, STL, PLY, GLB and SketchUp (SKP) models. A SketchUp extension opens SunLab inside SketchUp. It runs on Windows 10 and 11.</p><h3>How much does it cost?</h3><p>$6 per month, $49 per year, or $99 once (includes 12 months of updates). The first 3 days are free. One license covers the Windows app and the SketchUp extension on one computer.</p><h3>Where do I get it?</h3><p>Download the Windows installer from this page, start the free trial, and buy a license when you are ready. Questions: panelwright.app.</p></div>
 </div></section>
 
 <section id="faq"><div class="wrap narrow"><div class="sec-head"><h2>Questions</h2></div><details><summary>Does one license really cover both?</summary><p>Yes. Your key is tied to one computer and works for the Windows app and the SketchUp extension on it.</p></details><details><summary>What happens after the trial?</summary><p>You can still open SunLab, but computing needs a license. Your projects and settings stay.</p></details><details><summary>Can I use it offline?</summary><p>Yes. After a one-time online activation the license is checked on your computer, no internet needed. Subscriptions renew the key silently when online.</p></details><details><summary>Which files can I open?</summary><p>IFC, OBJ, STL, PLY, GLB and SketchUp (SKP) models, with an optional context model for neighbouring buildings.</p></details><details><summary>Is the wind study CFD?</summary><p>No. It is a simple, fast estimate for early design, not a CFD simulation.</p></details></div></section>
@@ -195,7 +242,7 @@ var dsel=document.getElementById('dsel').children,curDay=-1;
 function setDay(d){if(d===curDay)return;curDay=d;for(var i=0;i<dsel.length;i++)dsel[i].classList.toggle('on',i===d);drawTicks(d)}
 var $=function(i){return document.getElementById(i)};
 var cur=0,target=0;
-function render(p){var day=Math.min(2,Math.floor(p*3)),u=Math.min(1,p*3-day);setDay(day);
+function render(p){p=Math.max(0,Math.min(1,(p-0.04)/0.92));var day=Math.min(2,Math.floor(p*3)),u=Math.min(1,p*3-day);setDay(day);
  var a=RG[day][0],b=RG[day][1],t=a+u*(b-a),s=sun(day,t);
  var x=Math.sin(s.az),y=-Math.cos(s.az);
  $('sundot').setAttribute('cx',70*x);$('sundot').setAttribute('cy',70*y);$('sunhalo').setAttribute('cx',70*x);$('sunhalo').setAttribute('cy',70*y);
@@ -203,7 +250,7 @@ function render(p){var day=Math.min(2,Math.floor(p*3)),u=Math.min(1,p*3-day);set
  tickEls.forEach(function(k){var on=k.h<=t;k.d.setAttribute('fill',on?'#F5B83D':'#3a4757');k.t.setAttribute('fill',on?'#ffd780':'#7c8896')});
  var hh=Math.floor(t),mm=Math.round((t-hh)*60);if(mm===60){hh++;mm=0}
  $('clk').textContent=(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
- $('dayfill').style.width=(u*100)+'%';
+ $('dayfill').style.width=(u*100)+'%';var sg=document.querySelectorAll('.dseg i');for(var q=0;q<3;q++)sg[q].classList.toggle('on',q<=day);
  $('selev').textContent=Math.round(s.el/R)+'°';
  var Lm=B[0].h/Math.tan(Math.max(s.el,0.02));$('slen').textContent=(Lm>150?'>150':Math.round(Lm))+' '+C.m;
  var isLit=lit(s);$('cdot').setAttribute('fill',isLit?'#ffd780':'#4b6a80');
@@ -213,8 +260,52 @@ var sec=document.getElementById('sun'),reduce=window.matchMedia&&matchMedia('(pr
 function calc(){var r=sec.getBoundingClientRect(),vh=window.innerHeight,tot=r.height-vh+60;var p=Math.max(0,Math.min(1,-r.top/Math.max(1,tot)));return Math.min(0.9999,p)}
 function frame(){target=calc();cur+=(target-cur)*(reduce?1:0.14);if(Math.abs(target-cur)<0.0004)cur=target;render(cur);requestAnimationFrame(frame)}
 // click a date -> jump scroll to that day
-Array.prototype.forEach.call(dsel,function(b,i){b.addEventListener('click',function(){var r=sec.getBoundingClientRect(),tot=r.height-window.innerHeight+60;window.scrollTo({top:window.scrollY+r.top+tot*(i/3+0.01),behavior:reduce?'auto':'smooth'})})});
-render(0.17);requestAnimationFrame(frame);
+Array.prototype.forEach.call(dsel,function(b,i){b.addEventListener('click',function(){var r=sec.getBoundingClientRect(),tot=r.height-window.innerHeight+60;window.scrollTo({top:window.scrollY+r.top+tot*(0.04+0.92*(i/3)+0.01),behavior:reduce?'auto':'smooth'})})});
+render(0.2);requestAnimationFrame(frame);
+})();
+(function(){
+var cv=document.getElementById('space');if(!cv)return;var cx=cv.getContext('2d'),W,H,DPR=Math.min(window.devicePixelRatio||1,1.5);
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(DPR,0,0,DPR,0,0)}size();addEventListener('resize',size);
+function rnd(a){a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+var stars=[];for(var i=0;i<260;i++){stars.push({x:rnd(i*3+1),y:rnd(i*3+2),z:rnd(i*3+3),tw:rnd(i*7)*6.28})}
+var neb=[[.2,.25,.55,'rgba(70,40,120,.16)'],[.8,.7,.6,'rgba(30,70,130,.15)'],[.55,.1,.45,'rgba(150,70,30,.10)']];
+// planets: orbit radius (fraction of W), size, speed, phase, kind
+var P=[{r:.13,s:7,v:4.1,p:.5,k:'rock',c:'#b9a28d'},{r:.2,s:11,v:2.6,p:2.2,k:'venus',c:'#e6c48a'},{r:.29,s:13,v:1.8,p:4,k:'earth'},{r:.40,s:21,v:1.0,p:1,k:'jup'},{r:.54,s:17,v:.62,p:5.3,k:'sat'}];
+var cur=0,tgt=0,T0=performance.now();
+function prog(){var m=document.documentElement.scrollHeight-innerHeight;return m>0?scrollY/m:0}
+function sphere(x,y,r,col,lx,ly,draw){cx.save();cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.clip();cx.fillStyle=col;cx.fillRect(x-r,y-r,2*r,2*r);if(draw)draw(x,y,r);
+ var a=Math.atan2(ly-y,lx-x),g=cx.createRadialGradient(x+Math.cos(a)*r*.55,y+Math.sin(a)*r*.55,r*.1,x,y,r*1.15);g.addColorStop(0,'rgba(255,255,255,.28)');g.addColorStop(.45,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,12,.86)');cx.fillStyle=g;cx.fillRect(x-r,y-r,2*r,2*r);cx.restore()}
+function frame(now){tgt=prog();cur+=(tgt-cur)*(reduce?1:.07);var t=(now-T0)/1000;
+ var bg=cx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#04060a');bg.addColorStop(1,'#0a0f18');cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+ neb.forEach(function(n,i){var x=(n[0]+Math.sin(cur*3+i)*.05)*W,y=(n[1]-cur*.12*(i+1))*H,g=cx.createRadialGradient(x,y,0,x,y,n[2]*W*.6);g.addColorStop(0,n[3]);g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H)});
+ for(var i=0;i<stars.length;i++){var s=stars[i],y=((s.y-cur*(.05+s.z*.35))%1+1)%1*H,x=s.x*W,a=.25+.75*s.z*(.6+.4*Math.sin(t*(.8+s.z)+s.tw));cx.fillStyle='rgba(255,'+(235+s.z*20|0)+','+(215+s.z*40|0)+','+a.toFixed(2)+')';var sz=.4+s.z*1.5;cx.fillRect(x,y,sz,sz)}
+ // sun drifts left -> right as the page scrolls; scene tilts
+ var sx=W*(.16+.68*cur),sy=H*(.62-.28*Math.sin(cur*3.14)),R=Math.min(W,H)*.075;
+ var gl=cx.createRadialGradient(sx,sy,R*.2,sx,sy,R*7);gl.addColorStop(0,'rgba(255,190,80,.55)');gl.addColorStop(.25,'rgba(255,140,40,.18)');gl.addColorStop(1,'rgba(255,120,30,0)');cx.fillStyle=gl;cx.fillRect(0,0,W,H);
+ var tilt=.26;cx.lineWidth=1;
+ P.forEach(function(p){var rx=p.r*W;cx.strokeStyle='rgba(180,200,230,.16)';cx.beginPath();cx.ellipse(sx,sy,rx,rx*tilt,-.18,0,6.2832);cx.stroke()});
+ var list=P.map(function(p){var a=p.p+cur*p.v*3.2+(reduce?0:t*.012*p.v);var rx=p.r*W;var ex=Math.cos(a)*rx,ey=Math.sin(a)*rx*tilt;var c=Math.cos(-.18),sn=Math.sin(-.18);return{p:p,x:sx+ex*c-ey*sn,y:sy+ex*sn+ey*c,z:Math.sin(a)}}).sort(function(a,b){return a.z-b.z});
+ // far planets behind the sun, near in front
+ list.forEach(function(o){if(o.z<0)planet(o,sx,sy)});
+ // sun disc
+ var sg=cx.createRadialGradient(sx,sy,0,sx,sy,R);sg.addColorStop(0,'#fff6d0');sg.addColorStop(.5,'#ffc24a');sg.addColorStop(1,'#ff8a1f');cx.fillStyle=sg;cx.beginPath();cx.arc(sx,sy,R,0,6.2832);cx.fill();
+ list.forEach(function(o){if(o.z>=0)planet(o,sx,sy)});
+ // vignette
+ var v=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');cx.fillStyle=v;cx.fillRect(0,0,W,H);
+ requestAnimationFrame(frame)}
+function planet(o,lx,ly){var p=o.p,r=p.s*(Math.min(W,H)/900)*(1+o.z*.18);r=Math.max(r,3);var x=o.x,y=o.y;
+ if(p.k==='sat'){cx.save();cx.translate(x,y);cx.rotate(-.35);cx.strokeStyle='rgba(222,200,150,.55)';cx.lineWidth=r*.22;cx.beginPath();cx.ellipse(0,0,r*1.9,r*.55,0,Math.PI,6.2832);cx.stroke();cx.restore()}
+ if(p.k==='earth'){sphere(x,y,r,'#1c4f9c',lx,ly,function(x,y,r){cx.fillStyle='rgba(70,150,80,.85)';[[-.3,-.2,.5,.3],[.25,.25,.4,.25],[.1,-.5,.3,.18]].forEach(function(b){cx.beginPath();cx.ellipse(x+b[0]*r,y+b[1]*r,b[2]*r,b[3]*r,.5,0,6.2832);cx.fill()});cx.fillStyle='rgba(255,255,255,.35)';cx.fillRect(x-r,y-r*.15,r*2,r*.12)})}
+ else if(p.k==='jup'||p.k==='sat'){var base=p.k==='jup'?'#c89a6a':'#d9c08a';sphere(x,y,r,base,lx,ly,function(x,y,r){for(var i=-5;i<=5;i++){cx.fillStyle='rgba('+(i%2?'120,80,50':'235,215,180')+',.28)';cx.fillRect(x-r,y+i*r*.17,2*r,r*.1)}})}
+ else sphere(x,y,r,p.c,lx,ly);
+ if(p.k==='sat'){cx.save();cx.translate(x,y);cx.rotate(-.35);cx.strokeStyle='rgba(235,215,165,.7)';cx.lineWidth=r*.22;cx.beginPath();cx.ellipse(0,0,r*1.9,r*.55,0,0,Math.PI);cx.stroke();cx.restore()}
+ if(p.k==='earth'){cx.strokeStyle='rgba(130,190,255,.35)';cx.lineWidth=1.2;cx.beginPath();cx.arc(x,y,r+1,0,6.2832);cx.stroke()}}
+requestAnimationFrame(frame);
+// layered hero text parallax
+var layers=document.querySelectorAll('[data-par]');
+function par(){var y=scrollY;layers.forEach(function(l){var k=parseFloat(l.dataset.par);l.style.transform='translate3d(0,'+(y*k).toFixed(1)+'px,0)'})}
+if(layers.length&&!reduce){addEventListener('scroll',par,{passive:true});par()}
 })();
 </script>
 </body></html>

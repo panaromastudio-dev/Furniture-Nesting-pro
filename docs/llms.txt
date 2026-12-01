@@ -30,3 +30,15 @@
 ## Contact
 
 support@panelwright.app
+
+# SunLab
+
+> SunLab is a Windows program (plus a SketchUp extension) for sun, shadow, sunlight-hours, solar-radiation and simple wind studies of building models. It opens IFC, OBJ, STL, PLY, GLB and SketchUp (SKP) files and produces sun-path diagrams, hourly shadow maps, floor-by-floor sunlight maps, radiation maps and a PDF report in Mongolian or English. Runs offline on the user's own computer. Made by Panorama Studio, Ulaanbaatar.
+
+## SunLab key facts
+
+- Type: Windows 10/11 desktop app, plus a SketchUp extension (.rbz) that opens SunLab inside SketchUp (the app must be installed)
+- Price: $6 per month, $49 per year, or $99 once (perpetual, includes 12 months of updates). One license covers both the app and the SketchUp extension on one computer.
+- Free trial: 3 days, no credit card
+- Not CFD: the wind study is a simple, fast estimate for early design
+- Pages: [SunLab (English)](https://panelwright.app/sunlab.html), [SunLab (Монгол)](https://panelwright.app/mn/sunlab.html)
